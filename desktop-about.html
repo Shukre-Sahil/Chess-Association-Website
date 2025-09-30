@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chess Association Nagpur - About">
+    <title>Chess Association Nagpur - About</title>
+    <link rel="stylesheet" href="/assets/styles/desktop-about.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar__logo">
+                <a href="/Desktop/desktop-home.html">
+                    <img src="/assets/photos/CAN_logo.png" alt="Chess Association Nagpur Logo" class="sidebar__logo-img">
+                </a>
+            </div>
+            <ul class="sidebar__menu">
+                <li class="sidebar__menu-item"><a href="#" class="sidebar__menu-link" data-target="../Desktop/desktop-home.html">Home</a></li>
+                <li class="sidebar__menu-item"><a href="#" class="sidebar__menu-link" data-target="../Desktop/desktop-about.html">About</a></li>
+                <li class="sidebar__menu-item"><a href="#" class="sidebar__menu-link" data-target="../Desktop/desktop-stars.html">Nagpur Stars</a></li>
+                <li class="sidebar__menu-item"><a href="#" class="sidebar__menu-link" data-target="../Desktop/desktop-events.html">Events</a></li>
+                <li class="sidebar__menu-item"><a href="#" class="sidebar__menu-link" data-target="../Desktop/desktop-photogrid.html">Photo Gallery</a></li>
+                <li class="sidebar__menu-item"><a href="#" class="sidebar__menu-link" data-target="../Desktop/desktop-news.html">News</a></li>
+                <li class="sidebar__menu-item"><a href="#" class="sidebar__menu-link" data-target="../Desktop/desktop-supporters.html">Our Supporters</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- Header Section -->
+            <header class="main-header">
+                <h1 class="main-header__title">Chess Association Nagpur</h1>
+                <section class="affiliated">
+                    <h2 class="affiliated__heading">Affiliated With:</h2>
+                    <div class="affiliated__logos">
+                        <a href="https://www.mcachess.in" target="_blank" class="affiliated__logo-link">
+                            <img src="/assets/photos/MCA_logo.png" alt="MCA Logo" class="affiliated__logo">
+                        </a>
+                        <a href="https://www.aicf.in" target="_blank" class="affiliated__logo-link">
+                            <img src="/assets/photos/AICF_logo.png" alt="AICF Logo" class="affiliated__logo">
+                        </a>
+                        <a href="https://www.fide.com" target="_blank" class="affiliated__logo-link">
+                            <img src="/assets/photos/FIDE_logo.png" alt="FIDE Logo" class="affiliated__logo">
+                        </a>
+                    </div>
+                </section>
+            </header>
+
+            <!-- Separator -->
+            <div class="separator"></div>
+
+            <!-- About Section Heading -->
+            <h2 class="about-heading">About Chess Association Nagpur</h2>
+
+            <!-- About Paragraph -->
+            <section class="about-content">
+                <p class="about-description">
+                    The Chess Association Nagpur (CAN) is dedicated to promoting the game of chess in Nagpur and surrounding areas. With a rich history of organizing local and state-level tournaments, we aim to foster the growth of chess by providing a platform for players of all ages to showcase their talent. Our goal is to bring together enthusiasts and professionals to elevate the standards of the game in our region.
+                </p>
+                <p class="about-description">
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Tempora aut laboriosam totam tempore autem delectus fugiat, temporibus blanditiis facere ducimus sed ratione expedita rerum natus voluptatem, sunt, id eligendi esse!
+                </p>
+                <p class="about-description">
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Tempora aut laboriosam totam tempore autem delectus fugiat, temporibus blanditiis facere ducimus sed ratione expedita rerum natus voluptatem, sunt, id eligendi esse!
+                </p>
+                <p class="about-description">
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Tempora aut laboriosam totam tempore autem delectus fugiat, temporibus blanditiis facere ducimus sed ratione expedita rerum natus voluptatem, sunt, id eligendi esse!
+                </p>
+                <p class="about-description">
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Tempora aut laboriosam totam tempore autem delectus fugiat, temporibus blanditiis facere ducimus sed ratione expedita rerum natus voluptatem, sunt, id eligendi esse!
+                </p>
+            </section>
+
+            <!-- People Cards Section -->
+            <section class="people-cards">
+                <div class="tournament-card">
+                    <img src="/assets/photos/Girish_Vyas.jpeg" alt="Person 1">
+                    <h3>Girish Vyas</h3>
+                    <p>Short description of person 1, their role, and contribution to the association.</p>
+                    <a href="read-more-person1.html" class="tournament-card__btn">Read More</a>
+                </div>
+                <div class="tournament-card">
+                    <img src="/assets/photos/Bhushan_Shriwas.jpeg" alt="Person 2">
+                    <h3>Bhushan Shriwas</h3>
+                    <p>Short description of person 2, their role, and contribution to the association.</p>
+                    <a href="read-more-person2.html" class="tournament-card__btn">Read More</a>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="/assets/scripts/desktop-home.js"></script>
+
+    <script>
+        // Get all sidebar links
+        const sidebarLinks = document.querySelectorAll('.sidebar__menu-link');
+
+        // Attach click event to each link
+        sidebarLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault(); // Prevent default anchor behavior
+
+                // Get the target URL from the data-target attribute
+                const targetUrl = this.getAttribute('data-target');
+
+                // Navigate to the target URL
+                window.location.href = targetUrl;
+            });
+        });
+    </script>
+    
+</body>
+<!-- Footer Section -->
+<footer class="footer">
+    <div class="footer__content">
+        <p>&copy; Chess Association Nagpur. All Rights Reserved.</p>
+        <div class="footer__links">
+            <a href="desktop-contact.html" class="footer__link">Contact Us</a>
+            <a href="##" class="footer__link">Instagram</a>
+            <a href="##" class="footer__link">Facebook</a>
+        </div>
+    </div>
+</footer>
+
+</html>

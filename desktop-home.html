@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chess Association Nagpur - Tournament Updates">
+    <title>Chess Association Nagpur - Tournament Updates</title>
+    <link rel="stylesheet" href="/assets/styles/desktop-home.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar__logo">
+                <a href="/Desktop/desktop-home.html">
+                    <img src="/assets/photos/CAN_logo.png" alt="Chess Association Nagpur Logo" class="sidebar__logo-img">
+                </a>
+            </div>
+            
+            <ul class="sidebar__menu">
+                <li class="sidebar__menu-item"><a href="#" class="sidebar__menu-link" data-target="../Desktop/desktop-home.html">Home</a></li>
+                <li class="sidebar__menu-item"><a href="#" class="sidebar__menu-link" data-target="../Desktop/desktop-about.html">About</a></li>
+                <li class="sidebar__menu-item"><a href="#" class="sidebar__menu-link" data-target="../Desktop/desktop-stars.html">Nagpur Stars</a></li>
+                <li class="sidebar__menu-item"><a href="#" class="sidebar__menu-link" data-target="../Desktop/desktop-events.html">Events</a></li>
+                <li class="sidebar__menu-item"><a href="#" class="sidebar__menu-link" data-target="../Desktop/desktop-photogrid.html">Photo Gallery</a></li>
+                <li class="sidebar__menu-item"><a href="#" class="sidebar__menu-link" data-target="../Desktop/desktop-news.html">News</a></li>
+                <li class="sidebar__menu-item"><a href="#" class="sidebar__menu-link" data-target="../Desktop/desktop-supporters.html">Our Supporters</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- Header Section -->
+            <header class="main-header">
+                <h1 class="main-header__title">Chess Association Nagpur (CAN)</h1>
+                <section class="affiliated">
+                    <h2 class="affiliated__heading">Affiliated With:</h2>
+                    <div class="affiliated__logos">
+                        <a href="https://www.mcachess.in" target="_blank" class="affiliated__logo-link">
+                            <img src="/assets/photos/MCA_logo.png" alt="MCA Logo" class="affiliated__logo">
+                        </a>
+                        <a href="https://www.aicf.in" target="_blank" class="affiliated__logo-link">
+                            <img src="/assets/photos/AICF_logo.png" alt="AICF Logo" class="affiliated__logo">
+                        </a>
+                        <a href="https://www.fide.com" target="_blank" class="affiliated__logo-link">
+                            <img src="/assets/photos/FIDE_logo.png" alt="FIDE Logo" class="affiliated__logo">
+                        </a>
+                    </div>
+                </section>
+            </header>
+
+            <!-- Separator -->
+            <div class="separator"></div>
+
+            <!-- Tournaments and News Heading -->
+            <h2 class="tournaments-heading">Tournaments and News</h2>
+
+            <!-- Small Paragraph -->
+            <p class="intro-paragraph">
+                Welcome to the official page of Chess Association Nagpur. Stay updated with the latest tournaments, events, and news happening in the world of chess. We strive to bring the best opportunities to players in Nagpur and beyond.
+            </p>
+
+            <!-- Tournament Cards Section -->
+            <section class="tournament-cards">
+                <div class="tournament-card">
+                    <img src="/images.jpeg" alt="Tournament 1">
+                    <h3>Upcoming Event</h3>
+                    <p>Nagpur District Open & Women Selection</p>
+                    <a href="/Samples/desktop_sample_document.html" class="tournament-card__btn">Details</a>
+                </div>
+                <div class="tournament-card">
+                    <img src="/images.jpeg" alt="Tournament 1">
+                    <h3>Upcoming Event</h3>
+                    <p>Nagpur District Under 13 open and girls</p>
+                    <a href="../Samples/sample_document.html" class="tournament-card__btn">Details</a>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="/assets/scripts/desktop-home.js"></script>
+
+    <script>
+        // Get all sidebar links
+        const sidebarLinks = document.querySelectorAll('.sidebar__menu-link');
+
+        // Attach click event to each link
+        sidebarLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault(); // Prevent default anchor behavior
+
+                // Get the target URL from the data-target attribute
+                const targetUrl = this.getAttribute('data-target');
+
+                // Navigate to the target URL
+                window.location.href = targetUrl;
+            });
+        });
+    </script>
+
+</body>
+<!-- Footer Section -->
+<footer class="footer">
+    <div class="footer__content">
+        <p>&copy; Chess Association Nagpur. All Rights Reserved.</p>
+        <div class="footer__links">
+            <a href="desktop-contact.html" class="footer__link">Contact Us</a>
+            <a href="##" class="footer__link">Instagram</a>
+            <a href="##" class="footer__link">Facebook</a>
+        </div>
+    </div>
+</footer>
+
+</html>

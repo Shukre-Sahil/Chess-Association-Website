@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events - Chess Association Nagpur</title>
+    <style>
+        /* Global Styles */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .content {
+            flex: 1;
+            padding: 20px;
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background-color: #1a1e29;
+            color: white;
+        }
+
+        .navbar__title {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .navbar__toggle {
+            font-size: 24px;
+            cursor: pointer;
+            display: none; /* Hidden by default */
+        }
+
+        .navbar__menu {
+            display: flex;
+            gap: 20px;
+        }
+
+        .navbar__menu-item {
+            list-style: none;
+        }
+
+        .navbar__menu-link {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            display: block;
+            padding: 10px;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+
+        .navbar__menu-link:hover {
+            background-color: #ffb84d;
+        }
+
+        /* Responsive Navbar */
+        @media (max-width: 768px) {
+            .navbar__toggle {
+                display: block; /* Show the hamburger menu icon on small screens */
+            }
+
+            .navbar__menu {
+                display: none; /* Hidden by default */
+                flex-direction: column;
+                background-color: #1a1e29;
+                position: absolute;
+                top: 60px;
+                right: 20px;
+                width: 200px;
+                border-radius: 8px;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+                padding: 10px 0;
+            }
+
+            .navbar__menu--open {
+                display: flex; /* Display the menu when it's open */
+            }
+
+            .navbar__menu-item {
+                text-align: center;
+            }
+
+            .navbar__menu-link {
+                padding: 10px 15px;
+            }
+        }
+
+        /* Main Styles */
+        .main-title {
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 28px;
+            color: #1a1e29;
+        }
+
+        .current-year {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #ff5722;
+        }
+
+        .blog-row {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .blog-row h2 {
+            margin-bottom: 10px;
+            font-size: 18px;
+            color: #444;
+        }
+
+        .blog-row p {
+            margin: 0;
+            color: #666;
+        }
+
+        .blog-row a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .blog-row:hover {
+            background-color: #fffbeb;
+        }
+
+        /* Pagination */
+        #pagination {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        #pagination button {
+            padding: 10px 15px;
+            margin: 0 5px;
+            font-size: 14px;
+            color: white;
+            background-color: #1a1e29;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        #pagination button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a1e29;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            margin-top: auto;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar__title">Chess Association Nagpur</div>
+        <div class="navbar__toggle" id="navbarToggle">☰</div>
+        <ul class="navbar__menu" id="navbarMenu">
+            <li class="navbar__menu-item"><a href="/Mobile/mobile-home.html" class="navbar__menu-link">Home</a></li>
+            <li class="navbar__menu-item"><a href="/Mobile/mobile-about.html" class="navbar__menu-link">About</a></li>
+            <li class="navbar__menu-item"><a href="/Mobile/mobile-stars.html" class="navbar__menu-link">Nagpur Stars</a></li>
+            <li class="navbar__menu-item"><a href="/Mobile/mobile-events.html" class="navbar__menu-link">Events</a></li>
+            <li class="navbar__menu-item"><a href="/Mobile/mobile-photogrid.html" class="navbar__menu-link">Photo Gallery</a></li>
+            <li class="navbar__menu-item"><a href="/Mobile/mobile-news.html" class="navbar__menu-link">News</a></li>
+            <li class="navbar__menu-item"><a href="/Mobile/mobile-supporters.html" class="navbar__menu-link">Our Supporters</a></li>
+            <li class="navbar__menu-item"><a href="/Mobile/mobile-contacts.html" class="navbar__menu-link">Contacts</a></li>
+        </ul>
+    </nav>
+
+    <div class="content">
+        <h1 class="main-title">Events</h1>
+        <div class="current-year" id="current-year">2022-2023</div>
+        <div id="blog-container"></div>
+        <div id="pagination">
+            <button id="prev-btn" disabled>Previous Year</button>
+            <button id="next-btn">Next Year</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>© Chess Association Nagpur. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Hamburger Menu Toggle
+        const navbarToggle = document.getElementById('navbarToggle');
+        const navbarMenu = document.getElementById('navbarMenu');
+
+        navbarToggle.addEventListener('click', () => {
+            navbarMenu.classList.toggle('navbar__menu--open');
+        });
+
+        // Blog data: Array of events grouped by year range
+        const blogData = {
+            "2022-2023": [
+                { title: "Event 1", description: "Description for Event 1", link: "/Samples/mobile_sample_document.html" },
+                { title: "Event 2", description: "Description for Event 2", link: "post2.html" },
+                { title: "Event 3", description: "Description for Event 3", link: "post3.html" },
+            ],
+            "2023-2024": [
+                { title: "Event 4", description: "Description for Event 4", link: "post4.html" },
+                { title: "Event 5", description: "Description for Event 5", link: "post5.html" },
+                { title: "Event 6", description: "Description for Event 6", link: "post6.html" },
+            ],
+            "2024-2025": [
+                { title: "Event 7", description: "Description for Event 7", link: "post7.html" },
+                { title: "Event 8", description: "Description for Event 8", link: "post8.html" },
+                { title: "Event 9", description: "Description for Event 9", link: "post9.html" },
+                { title: "Event 1", description: "Description for Event 1", link: "post1.html" },
+                { title: "Event 2", description: "Description for Event 2", link: "post2.html" },
+                { title: "Event 3", description: "Description for Event 3", link: "post3.html" },
+                { title: "Event 1", description: "Description for Event 1", link: "post1.html" },
+                { title: "Event 2", description: "Description for Event 2", link: "post2.html" },
+                { title: "Event 3", description: "Description for Event 3", link: "post3.html" },
+            ]
+        };
+
+        let currentYearRange = "2022-2023";
+        const blogContainer = document.getElementById("blog-container");
+        const currentYear = document.getElementById("current-year");
+        const prevBtn = document.getElementById("prev-btn");
+        const nextBtn = document.getElementById("next-btn");
+
+        function renderPosts() {
+            blogContainer.innerHTML = "";
+            currentYear.textContent = currentYearRange;
+
+            const posts = blogData[currentYearRange];
+            posts.forEach(post => {
+                const blogRow = document.createElement("div");
+                blogRow.className = "blog-row";
+                blogRow.innerHTML = `
+                    <a href="${post.link}">
+                        <h2>${post.title}</h2>
+                        <p>${post.description}</p>
+                    </a>
+                `;
+                blogContainer.appendChild(blogRow);
+            });
+
+            const yearRanges = Object.keys(blogData);
+            const currentIndex = yearRanges.indexOf(currentYearRange);
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex === yearRanges.length - 1;
+        }
+
+        prevBtn.addEventListener("click", () => {
+            const yearRanges = Object.keys(blogData);
+            const currentIndex = yearRanges.indexOf(currentYearRange);
+
+            if (currentIndex > 0) {
+                currentYearRange = yearRanges[currentIndex - 1];
+                renderPosts();
+            }
+        });
+
+        nextBtn.addEventListener("click", () => {
+            const yearRanges = Object.keys(blogData);
+            const currentIndex = yearRanges.indexOf(currentYearRange);
+
+            if (currentIndex < yearRanges.length - 1) {
+                currentYearRange = yearRanges[currentIndex + 1];
+                renderPosts();
+            }
+        });
+
+        renderPosts();
+    </script>
+</body>
+</html>

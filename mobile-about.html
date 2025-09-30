@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Chess Association Nagpur</title>
+    <style>
+        /* Global Styles */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .content {
+            flex: 1;
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background-color: #1a1e29;
+            color: white;
+        }
+
+        .navbar__title {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .navbar__toggle {
+            font-size: 24px;
+            cursor: pointer;
+            display: none;
+        }
+
+        .navbar__menu {
+            display: flex;
+            gap: 20px;
+        }
+
+        .navbar__menu-item {
+            list-style: none;
+        }
+
+        .navbar__menu-link {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            display: block;
+            padding: 10px;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+
+        .navbar__menu-link:hover {
+            background-color: #ffb84d;
+        }
+
+        /* Responsive Navbar */
+        @media (max-width: 768px) {
+            .navbar__toggle {
+                display: block;
+            }
+
+            .navbar__menu {
+                display: none;
+                flex-direction: column;
+                background-color: #1a1e29;
+                position: absolute;
+                top: 60px;
+                right: 20px;
+                width: 200px;
+                border-radius: 8px;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+                padding: 10px 0;
+            }
+
+            .navbar__menu--open {
+                display: flex;
+            }
+
+            .navbar__menu-item {
+                text-align: center;
+            }
+
+            .navbar__menu-link {
+                padding: 10px 15px;
+            }
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            margin: 20px 0;
+            padding: 20px;
+        }
+
+        .header__title {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .header__paragraph {
+            font-size: 16px;
+            color: #555;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto 20px auto;
+        }
+
+        /* Card Section */
+        .cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .card {
+            flex: 0 0 100%;
+            max-width: 300px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .card__image {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .card__title {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .card__text {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        /* Footer Section */
+        .footer {
+            background-color: #1a1e29;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: auto;
+        }
+
+        .footer__text {
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar__title">Chess Association Nagpur</div>
+        <div class="navbar__toggle" id="navbarToggle">☰</div>
+        <ul class="navbar__menu" id="navbarMenu">
+            <li class="navbar__menu-item"><a href="/Mobile/mobile-home.html" class="navbar__menu-link">Home</a></li>
+            <li class="navbar__menu-item"><a href="/Mobile/mobile-about.html" class="navbar__menu-link">About</a></li>
+            <li class="navbar__menu-item"><a href="/Mobile/mobile-stars.html" class="navbar__menu-link">Nagpur Stars</a></li>
+            <li class="navbar__menu-item"><a href="/Mobile/mobile-events.html" class="navbar__menu-link">Events</a></li>
+            <li class="navbar__menu-item"><a href="/Mobile/mobile-photogrid.html" class="navbar__menu-link">Photo Gallery</a></li>
+            <li class="navbar__menu-item"><a href="/Mobile/mobile-news.html" class="navbar__menu-link">News</a></li>
+            <li class="navbar__menu-item"><a href="/Mobile/mobile-supporters.html" class="navbar__menu-link">Our Supporters</a></li>
+            <li class="navbar__menu-item"><a href="/Mobile/mobile-contacts.html" class="navbar__menu-link">Contacts</a></li>
+        </ul>
+    </nav>
+
+    <div class="content">
+        <header class="header">
+            <h1 class="header__title">About Chess Association Nagpur</h1>
+            <p class="header__paragraph">The Chess Association Nagpur is committed to promoting the game of chess across the region. We aim to nurture talent, organize tournaments, and bring chess enthusiasts together.</p>
+            <p class="header__paragraph">Our mission is to make chess accessible to everyone, from beginners to seasoned players, and to foster a community that celebrates strategy and intellect.</p>
+            <p class="header__paragraph">Through our events and programs, we strive to provide a platform for players to hone their skills, compete, and connect with like-minded individuals.</p>
+            <p class="header__paragraph">Join us in our journey to elevate the game of chess and inspire the next generation of champions.</p>
+        </header>
+
+        <section class="cards">
+            <div class="card">
+                <img src="https://via.placeholder.com/300" alt="Team Member" class="card__image">
+                <h3 class="card__title">John Doe</h3>
+                <p class="card__text">President of Chess Association Nagpur. Passionate about building a vibrant chess community.</p>
+            </div>
+            <div class="card">
+                <img src="https://via.placeholder.com/300" alt="Team Member" class="card__image">
+                <h3 class="card__title">Jane Smith</h3>
+                <p class="card__text">Secretary of Chess Association Nagpur. Dedicated to organizing impactful chess events.</p>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <p class="footer__text">&copy; Chess Association Nagpur. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const navbarToggle = document.getElementById('navbarToggle');
+        const navbarMenu = document.getElementById('navbarMenu');
+
+        navbarToggle.addEventListener('click', () => {
+            navbarMenu.classList.toggle('navbar__menu--open');
+        });
+    </script>
+</body>
+</html>

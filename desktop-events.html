@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chess Association Nagpur - Events">
+    <title>Chess Association Nagpur - Events</title>
+    <link rel="stylesheet" href="/assets/styles/desktop-events.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar__logo">
+                <a href="/Desktop/desktop-home.html">
+                    <img src="/assets/photos/CAN_logo.png" alt="Chess Association Nagpur Logo" class="sidebar__logo-img">
+                </a>
+            </div>
+            <ul class="sidebar__menu">
+                <li class="sidebar__menu-item"><a href="#" class="sidebar__menu-link" data-target="../Desktop/desktop-home.html">Home</a></li>
+                <li class="sidebar__menu-item"><a href="#" class="sidebar__menu-link" data-target="../Desktop/desktop-about.html">About</a></li>
+                <li class="sidebar__menu-item"><a href="#" class="sidebar__menu-link" data-target="../Desktop/desktop-stars.html">Nagpur Stars</a></li>
+                <li class="sidebar__menu-item"><a href="#" class="sidebar__menu-link" data-target="../Desktop/desktop-events.html">Events</a></li>
+                <li class="sidebar__menu-item"><a href="#" class="sidebar__menu-link" data-target="../Desktop/desktop-photogrid.html">Photo Gallery</a></li>
+                <li class="sidebar__menu-item"><a href="#" class="sidebar__menu-link" data-target="../Desktop/desktop-news.html">News</a></li>
+                <li class="sidebar__menu-item"><a href="#" class="sidebar__menu-link" data-target="../Desktop/desktop-supporters.html">Our Supporters</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <header class="main-header">
+                <h1 class="main-header__title">Chess Association Nagpur (CAN)</h1>
+                <section class="affiliated">
+                    <h2 class="affiliated__heading">Affiliated With:</h2>
+                    <div class="affiliated__logos">
+                        <a href="https://www.mcachess.in" target="_blank" class="affiliated__logo-link">
+                            <img src="/assets/photos/MCA_logo.png" alt="MCA Logo" class="affiliated__logo">
+                        </a>
+                        <a href="https://www.aicf.in" target="_blank" class="affiliated__logo-link">
+                            <img src="/assets/photos/AICF_logo.png" alt="AICF Logo" class="affiliated__logo">
+                        </a>
+                        <a href="https://www.fide.com" target="_blank" class="affiliated__logo-link">
+                            <img src="/assets/photos/FIDE_logo.png" alt="FIDE Logo" class="affiliated__logo">
+                        </a>
+                    </div>
+                </section>
+            </header>
+
+            <!-- Separator -->
+            <div class="separator"></div>
+
+            <!-- Tournaments and News Heading -->
+            <h2 class="event-heading">Events</h2>
+
+            <main>
+                <!-- Smaller Section Heading - Changed to display year -->
+                <h3 class="sub-heading" id="year-btn"></h3>
+
+                <!-- Separator -->
+                <div class="separator"></div>
+
+                <!-- Event rows will be dynamically managed by JavaScript -->
+                <div id="blog-container"></div>
+
+                <!-- Pagination -->
+                <div id="pagination">
+                    <button id="prev-btn" disabled>Previous Year</button>
+                    <button id="next-btn">Next Year</button>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Blog data: Array of events grouped by year range
+        const blogData = {
+            "2022-2023": [
+                { title: "Event 1", description: "Description for Event 1", link: "/Samples/desktop_sample_document.html" },
+                { title: "Event 2", description: "Description for Event 2", link: "post2.html" },
+                { title: "Event 3", description: "Description for Event 3", link: "post3.html" },
+                { title: "Event 4", description: "Description for Event 4", link: "post4.html" },
+                { title: "Event 5", description: "Description for Event 5", link: "post5.html" },
+                { title: "Event 6", description: "Description for Event 6", link: "post6.html" },
+                { title: "Event 7", description: "Description for Event 7", link: "post7.html" },
+                { title: "Event 8", description: "Description for Event 8", link: "post8.html" },
+                { title: "Event 9", description: "Description for Event 9", link: "post9.html" },
+                { title: "Event 10", description: "Description for Event 10", link: "post10.html" },
+                { title: "Event 11", description: "Description for Event 11", link: "post11.html" },
+                { title: "Event 12", description: "Description for Event 12", link: "post12.html" },
+                { title: "Event 13", description: "Description for Event 13", link: "post13.html" },
+                { title: "Event 14", description: "Description for Event 14", link: "post14.html" },
+                { title: "Event 15", description: "Description for Event 15", link: "post15.html" }
+            ],
+            "2023-2024": [
+                { title: "Event 1", description: "Description for Event 1", link: "post16.html" },
+                { title: "Event 2", description: "Description for Event 2", link: "post17.html" },
+                { title: "Event 3", description: "Description for Event 3", link: "post18.html" },
+                { title: "Event 4", description: "Description for Event 4", link: "post19.html" },
+                { title: "Event 5", description: "Description for Event 5", link: "post20.html" },
+                { title: "Event 6", description: "Description for Event 6", link: "post21.html" },
+                { title: "Event 7", description: "Description for Event 7", link: "post22.html" },
+                { title: "Event 8", description: "Description for Event 8", link: "post23.html" },
+                { title: "Event 9", description: "Description for Event 9", link: "post24.html" },
+                { title: "Event 10", description: "Description for Event 10", link: "post25.html" },
+                { title: "Event 11", description: "Description for Event 11", link: "post26.html" },
+                { title: "Event 12", description: "Description for Event 12", link: "post27.html" }
+            ],
+            "2024-2025": [
+                { title: "Event 1", description: "Description for Event 1", link: "post16.html" },
+                { title: "Event 2", description: "Description for Event 2", link: "post17.html" },
+                { title: "Event 3", description: "Description for Event 3", link: "post18.html" },
+                { title: "Event 4", description: "Description for Event 4", link: "post19.html" },
+                { title: "Event 5", description: "Description for Event 5", link: "post20.html" },
+                { title: "Event 6", description: "Description for Event 6", link: "post21.html" },
+                { title: "Event 7", description: "Description for Event 7", link: "post22.html" },
+                { title: "Event 8", description: "Description for Event 8", link: "post23.html" },
+                { title: "Event 9", description: "Description for Event 9", link: "post24.html" },
+                { title: "Event 10", description: "Description for Event 10", link: "post25.html" },
+                { title: "Event 11", description: "Description for Event 11", link: "post26.html" },
+                { title: "Event 12", description: "Description for Event 12", link: "post27.html" }
+            ]
+        };
+
+        // Get the current year range
+        let currentYearRange = "2022-2023"; // Default starting range
+        const blogContainer = document.getElementById("blog-container");
+        const prevBtn = document.getElementById("prev-btn");
+        const nextBtn = document.getElementById("next-btn");
+        const yearBtn = document.getElementById("year-btn");
+
+        // Render posts for the current year range
+        function renderPosts() {
+            blogContainer.innerHTML = ""; // Clear the container
+            const posts = blogData[currentYearRange];
+
+            // Loop through the current year's posts and create rows for each event
+            posts.forEach(post => {
+                const blogRow = document.createElement("div");
+                blogRow.className = "blog-row";
+                blogRow.innerHTML = `
+                    <a href="${post.link}">
+                        <h2>${post.title}</h2>
+                        <p>${post.description}</p>
+                    </a>
+                `;
+                blogContainer.appendChild(blogRow);
+            });
+
+            // Update button states based on the current year range
+            const yearRanges = Object.keys(blogData);
+            const currentIndex = yearRanges.indexOf(currentYearRange);
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex === yearRanges.length - 1;
+
+            // Update year button text
+            yearBtn.textContent = currentYearRange;
+        }
+
+        // Event listeners for navigation buttons
+        prevBtn.addEventListener("click", () => {
+            const yearRanges = Object.keys(blogData);
+            const currentIndex = yearRanges.indexOf(currentYearRange);
+
+            if (currentIndex > 0) {
+                currentYearRange = yearRanges[currentIndex - 1];
+                renderPosts();
+            }
+        });
+
+        nextBtn.addEventListener("click", () => {
+            const yearRanges = Object.keys(blogData);
+            const currentIndex = yearRanges.indexOf(currentYearRange);
+
+            if (currentIndex < yearRanges.length - 1) {
+                currentYearRange = yearRanges[currentIndex + 1];
+                renderPosts();
+            }
+        });
+
+        // Initial render
+        renderPosts();
+    </script>
+
+    <script>
+        // Get all sidebar links
+        const sidebarLinks = document.querySelectorAll('.sidebar__menu-link');
+
+        // Attach click event to each link
+        sidebarLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault(); // Prevent default anchor behavior
+
+                // Get the target URL from the data-target attribute
+                const targetUrl = this.getAttribute('data-target');
+
+                // Navigate to the target URL
+                window.location.href = targetUrl;
+            });
+        });
+    </script>
+</body>
+<!-- Footer Section -->
+<footer class="footer">
+    <div class="footer__content">
+        <p>&copy; Chess Association Nagpur. All Rights Reserved.</p>
+        <div class="footer__links">
+            <a href="desktop-contact.html" class="footer__link">Contact Us</a>
+            <a href="##" class="footer__link">Instagram</a>
+            <a href="##" class="footer__link">Facebook</a>
+        </div>
+    </div>
+</footer>
+</html>
